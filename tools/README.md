@@ -2,11 +2,27 @@
 
 *(Español: [README.es.md](README.es.md))*
 
+Run them in this order, as [`../docs/INSTALL.md`](../docs/INSTALL.md) says:
+
 | | |
 |---|---|
-| `construir_uwp.py` | Builds the game with the UWP layer added |
-| `empaquetar_sa2.py` | Packages and signs; the certificate thumbprint is a parameter |
-| `construir-uwp.bat` | The same build from a plain `cmd` window, for when that is easier |
+| `preparar.ps1` | Downloads the game's project and what it is built with, and puts our changes in it |
+| `compilar.ps1 -Juego sa2 -Rom <your ROM>` | Builds the game. If it is cut, or you change something, it goes on from where it was |
+| `empaquetar.ps1 -Juego sa2 -Version 1.0.0.0` | Packages it and signs it with your certificate |
 
-Every path is a parameter: there is no default pointing at the machine these were written on. Plain
-Python 3, standard library only.
+`-Juego` is `sa2`, *Sonic Advance 2*, or `sa1`, *Sonic Advance*.
+
+These are the ones they use, and they are not run on their own:
+
+| | |
+|---|---|
+| `comun.ps1` | What the other three share |
+| `cambios.py` | The changes the game's project needs |
+| `construir_uwp.py` | Builds the game for the console, reading from the project itself how it is built |
+| `mosaicos.py` | Draws the images that are missing from the package |
+
+There is no path to edit: everything goes in the folder that contains this repository. Each step leaves everything it says in
+`registros\`, next to it.
+
+`-Version` has to go up with every package. The console will not replace an installed package with
+another one carrying the same version, and the failure looks like the new build is broken.

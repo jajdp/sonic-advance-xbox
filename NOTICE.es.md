@@ -4,26 +4,29 @@
 
 ## Sin afiliación
 
-Proyecto de aficionado, no oficial y sin ánimo de lucro. **No está afiliado, patrocinado ni
-relacionado** con los titulares de *Sonic Advance 2*, con Microsoft ni con los autores de los proyectos
-sobre los que se construye. *Sonic Advance 2*, *Xbox* y todos los nombres y marcas relacionados son de
-sus respectivos propietarios. Aquí no se vende nada.
+Proyecto de aficionado, no oficial y sin ánimo de lucro. **No está afiliado, patrocinado ni relacionado** con SEGA, con Microsoft ni con los
+autores de los proyectos sobre los que se construye. *Sonic Advance*, *Sonic Advance 2*, *Xbox* y todos los nombres y marcas
+relacionados son de sus respectivos propietarios. Aquí no se vende nada.
 
-## Qué NO se distribuye en este repositorio
+## Lo que este repositorio no distribuye
 
-Ninguna ROM ni imagen de disco, ninguna BIOS, ningún dato extraído, ningún binario compilado, ningún
-paquete, ninguna partida, ningún mosaico (se hicieron con el arte del propio juego) y ningún
-certificado de firma. El `.gitignore` bloquea todo eso por extensión.
+Ninguna ROM. Ningún dato extraído. Ningún binario ni paquete compilado. Ninguna partida. Ninguna imagen del paquete: las que se usaron en
+las consolas se hicieron con el arte de los propios juegos. Ningún certificado de firma, ni la huella de ninguno. El `.gitignore` bloquea
+todo eso por extensión.
 
-## Qué contiene de trabajo ajeno
+Los guiones bajan los demás proyectos de donde los publican sus autores, en tu PC, cuando los ejecutas. La ROM es tuya, y nunca pasa por
+aquí.
+
+## Lo que sí contiene de trabajo ajeno
 
 | | Líneas | Qué es | Licencia |
 |---|---|---|---|
-| `src/uwp_entry.cpp`, `src/input_uwp.c` | 268 | El punto de entrada de WinRT y la capa de entrada de la consola | nuestros, MIT |
-| `tools/` | 322 | Compilación y empaquetado | nuestras, MIT |
-| Del proyecto del juego | **0** | `SAT-R/sa2` no tiene licencia ninguna. Los dos cambios que necesita están descritos en `docs/HOW-IT-WORKS.es.md`, con detalle suficiente para rehacerlos, y no copiados: ni como contexto de un diff | — |
+| Del proyecto del juego | **0** | [SAT-R/sa2](https://github.com/SAT-R/sa2) no tiene ninguna licencia, así que no se copia nada suyo, ni siquiera como líneas de contexto de un parche. `tools/cambios.py` encuentra los sitios por los nombres que hay en ellos | — |
+| Nuestro | todo | La entrada para la consola, el mando, el contador de fotogramas, los guiones, los dos manifiestos y la documentación | MIT |
 
-La ROM la pones tú y nunca pasa por aquí. Sonic Advance 1 se construye del mismo proyecto con la misma receta, si tienes también esa ROM.
+## El paquete que compiles es tuyo, y solo tuyo
+
+Lleva el juego entero dentro, sacado de tu ROM, y piezas con licencias distintas, una de ellas la GPL. No se lo entregues a nadie.
 
 ## Retirada
 

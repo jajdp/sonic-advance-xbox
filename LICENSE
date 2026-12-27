@@ -23,15 +23,15 @@ SOFTWARE.
 ---
 
 This MIT license covers the FIRST-PARTY work in this repository, which is all it contains: the
-WinRT entry point and console input layer (src/), the build and packaging tooling (tools/), the
-package manifest (package/), and the documentation.
+way in for the console, the controller and the frame counter (src/), the scripts (tools/), the
+two package manifests (package/), and the documentation.
 
-The game project, SAT-R/sa2 (https://github.com/SAT-R/sa2), publishes NO license, so no line of
-it is reproduced here - not even as diff context. The two changes it needs are described in
-docs/HOW-IT-WORKS.md precisely enough to redo them by hand.
+The game's project, SAT-R/sa2 (https://github.com/SAT-R/sa2), publishes NO license, so no line of
+it is reproduced here - not even as diff context. tools/cambios.py makes the changes it needs by
+looking for a handful of names.
 
-This license does NOT and cannot grant rights in Sonic Advance 2, its code, its assets or its
-trademarks.
+This license does NOT and cannot grant rights in Sonic Advance or Sonic Advance 2, their code,
+their assets or their trademarks.
 This repository contains no game ROM, no game assets and no built executable. What is quoted
 here of other people's work - how much of it, what it is and where it comes from - is measured
 in NOTICE.md.

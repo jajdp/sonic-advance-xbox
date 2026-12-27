@@ -1,12 +1,8 @@
 # Nothing that belongs to the game ever goes in here. Blocked by extension, so it cannot slip in
 # by accident, and not as a substitute for reading NOTICE.md.
 
-# ROM dumps and the asset archives built from them
-*.z64
-*.n64
-*.v64
-*.o2r
-*.otr
+# ROM dumps
+*.gba
 *.zip
 *.7z
 
@@ -57,6 +53,5 @@ Thumbs.db
 desktop.ini
 .DS_Store
 
-# The package tiles are supplied by whoever packages (docs/ASSETS.md); no game art is
-# distributed here.
-package/Assets/*.png
+# Your own images for the package (docs/ASSETS.md); no game art is distributed here.
+package/*/Assets/

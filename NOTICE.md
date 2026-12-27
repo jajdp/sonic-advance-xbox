@@ -4,26 +4,29 @@
 
 ## Not affiliated
 
-Unofficial, noncommercial fan project. **Not affiliated with, endorsed by or connected to** the
-rights holders of *Sonic Advance 2*, with Microsoft, or with the authors of the projects it builds on.
-*Sonic Advance 2*, *Xbox* and all related names and marks belong to their respective owners. Nothing here
-is for sale.
+Unofficial, noncommercial fan project. **Not affiliated with, endorsed by or connected to** SEGA, Microsoft, or the authors of the
+projects it builds on. *Sonic Advance*, *Sonic Advance 2*, *Xbox* and all related names and marks belong to their respective
+owners. Nothing here is for sale.
 
 ## What this repository does not distribute
 
-No ROM or disc image, no BIOS, no extracted assets, no built binary, no package, no save data, no
-package tiles (those were made from the game's own artwork) and no signing certificate. The
-`.gitignore` blocks all of it by extension.
+No ROM. No extracted assets. No built binary or package. No save data. No package images: the ones used on the consoles were made
+from the games' own artwork. No signing certificate, and no thumbprint of one. The `.gitignore` blocks all of it by extension.
+
+The scripts download the other projects from where their authors publish them, on your PC, when you run them. The ROM is yours, and
+never travels through here.
 
 ## What it does contain of other people's work
 
 | | Lines | What it is | License |
 |---|---|---|---|
-| `src/uwp_entry.cpp`, `src/input_uwp.c` | 268 | The WinRT entry point and the console input layer | ours, MIT |
-| `tools/` | 322 | Build and packaging | ours, MIT |
-| From the game project | **0** | `SAT-R/sa2` has no license at all. The two changes it needs are described in `docs/HOW-IT-WORKS.md`, precisely enough to redo them, and not copied — not even as diff context | — |
+| From the game's project | **0** | [SAT-R/sa2](https://github.com/SAT-R/sa2) has no license at all, so nothing of it is copied, not even as the context lines of a patch. `tools/cambios.py` finds the places by the names in them | — |
+| Ours | all of it | The way in for the console, the controller, the frame counter, the scripts, the two manifests and the documentation | MIT |
 
-The ROM is yours to supply and never travels through here. Sonic Advance 1 builds from the same project with the same recipe, if you have that ROM too.
+## The package you build is yours, and only yours
+
+It has the whole game inside, taken from your ROM, and pieces with different licenses, one of them the GPL. Do not hand it over to
+anyone.
 
 ## Takedown
 

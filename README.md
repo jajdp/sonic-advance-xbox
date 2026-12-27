@@ -1,12 +1,14 @@
-# Sonic Advance 2 on Xbox — the UWP port
+# Sonic Advance 2 and Sonic Advance on Xbox — the UWP port
 
-How to take the [sa2](https://github.com/SAT-R/sa2) decompilation of *Sonic Advance 2* (Game Boy
-Advance, 2002) and run it **on an Xbox Series X in Developer Mode**. The same recipe also builds
-*Sonic Advance 1*, which the project includes.
+How to take the [sa2](https://github.com/SAT-R/sa2) decompilation of *Sonic Advance 2* and *Sonic Advance* (Game Boy
+Advance, 2002 and 2001) and run them **on an Xbox Series X in Developer Mode**, in widescreen and with nothing else to upload: the
+game travels whole inside the package you build.
 
 *(Español: [README.es.md](README.es.md))*
 
-Both have been playing on two consoles since 2026-09-16, with gameplay confirmed.
+It is not a theory: both have been played on two Xbox Series X consoles since 2026-09-16, with a controller.
+
+**To build it and install it: [docs/INSTALL.md](docs/INSTALL.md)**, from an empty folder to the game on the console.
 
 ## Which console this was tested on
 
@@ -18,51 +20,42 @@ game and a weaker GPU. This may work on one, it may run slower, or it may not st
 has been measured on it. If you run it on a Series S, what you get is not what this README reports, and
 none of the numbers here are a promise about that console.
 
-## What this repository is
+## What is here
 
-**A recipe, and it is deliberately short on code.** The game project has **no license at all**, so
-nothing of it is reproduced here — not even the context lines of a diff. What is here is ours: the
-WinRT entry point, the input layer for the console, and the scripts that build, package and sign.
-The two changes the project needs are **described** in [`docs/HOW-IT-WORKS.md`](docs/HOW-IT-WORKS.md),
-precisely enough to redo them, and not copied.
+| | |
+|---|---|
+| `tools/` | Three scripts that go from an empty folder to a signed package: they download, build and package, with everything in the exact version this was tested with. And the ones they lean on: the one that puts our changes in the game's project, the one that translates its build to the console's, and the one that draws the plain images |
+| `src/` | The way in for the console, the controller and the frame counter |
+| `package/` | One manifest for each game. There is nothing to edit in them |
+| `docs/` | [The step-by-step](docs/INSTALL.md), [how it works](docs/HOW-IT-WORKS.md), [the exact versions](docs/DEPENDENCIES.md) and [the package's images](docs/ASSETS.md), in English and Spanish |
 
-That is the same rule the other repositories in this family follow for projects without a license.
+## What is **not** here
 
-## What this repository is **not**
-
-No ROM, no game code, no built executable, no package, no artwork. It cannot produce a playable game
-on its own. See [`NOTICE.md`](NOTICE.md).
+No ROM, no built program, no package, no artwork, no signing certificate, and **not a line of the game's project**: it publishes
+no license, so the changes it needs are made by a script that looks for a handful of names. See [`NOTICE.md`](NOTICE.md).
 
 ## What you need first
 
 | | |
 |---|---|
-| The game project | [SAT-R/sa2](https://github.com/SAT-R/sa2), **building and running on your PC first** |
-| Your own ROM | Sonic Advance 2 (and Sonic Advance 1 if you want the bonus target) |
-| MSYS2 | With the toolchain the project asks for |
-| Visual Studio 2022 | For `makeappx` and `signtool` |
-| Python 3 | For the build and packaging scripts |
-| An Xbox in Developer Mode | And a certificate to sign with |
+| A PC | With Windows 10 or 11, Git, Python 3 and Visual Studio 2022. [INSTALL.md](docs/INSTALL.md) says which parts of it |
+| Your own ROM | *Sonic Advance 2*, the American version, or *Sonic Advance*, the European one. Or both |
+| An Xbox | In Developer Mode |
 
 ## What it had to solve
 
+These are the things that cost time. The scripts already deal with all of them:
+
 | | Symptom | Fix |
 |---|---|---|
-| 1 | In UWP the process does not start at `main()` | `src/uwp_entry.cpp`: the WinRT entry point, which creates the window and hands control to the game |
-| 2 | No controller | `src/input_uwp.c`: the pad read through the console's own API, replacing the desktop input path |
-| 3 | The build assumed SDL2 as the desktop ships it | Described in `docs/HOW-IT-WORKS.md`: the SDL2 the project links has to be the UWP one |
-| 4 | A structure alignment assumption does not hold here | Described, with the symptom it produces |
+| 1 | It closes right after opening, with `0x80000002`, “Data misaligned” | clang writes to the game's arrays with instructions that want them on a multiple of 16, and the game asks for 4 or 8. 40 definitions now ask for 16 |
+| 2 | No controller | The project reads it with XInput, which an app does not have on the console. `src/input_uwp.c` reads it through SDL |
+| 3 | It cannot save | The save was opened next to the program, and that folder is read-only there. It goes to the app's own folder |
+| 4 | Pressing **B** closes the game | On the console, B is also “back”, and an app that does not answer is closed. `src/uwp_entry.cpp` has SDL answer it |
+| 5 | The songs do not link: `should not refer to special section 0` | They go through GNU's assembler instead of clang's |
+| 6 | The desktop SDL2 does not load on the console | SDL2's own project for the console is built, from its sources |
 
-## How it was verified
-
-Both packages were built with this recipe and have been playing on two consoles since 2026-09-16.
-What this repository ships — the entry point, the input layer and the scripts — was re-read and
-sanitised before publication: no path from this machine, no certificate thumbprint (it is a
-parameter), no artwork.
-
-A rebuild from a clean clone is **not** re-measured here, because that needs the project's MSYS2
-toolchain. The claim is narrow on purpose, and the two changes are described well enough that you
-can check them yourself against your own checkout.
+[HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md) has the detail, and [how it was checked](docs/HOW-IT-WORKS.md#how-this-was-verified).
 
 ## Credits and license
 
@@ -70,14 +63,14 @@ can check them yourself against your own checkout.
 
 | What it does | Who made it | License |
 |---|---|---|
-| **[sa2](https://github.com/SAT-R/sa2)** — decompiles *Sonic Advance 1 & 2* | **SAT-R** | none declared |
-| **[SDL](https://github.com/libsdl-org/SDL)** — window, input and audio | **Sam Lantinga** and the SDL contributors | zlib |
+| **[sa2](https://github.com/SAT-R/sa2)** — the decompilation of *Sonic Advance* and *Sonic Advance 2*, and their PC version | **SAT-R**: freshollie, JaceCear and contributors | none declared |
+| **[gpSP](https://github.com/libretro/gpsp)** — inside that project, the code that draws the Game Boy Advance's screen | **Exophase** and **David Guillen Fandos**, adapted by **freshollie** | GPL, version 2 or later |
+| **[pokeemerald's PC port](https://github.com/Kurausukun/pokeemerald/tree/pc_port)** — inside that project, the layer that joins the game with SDL, and its sound | **camthesaxman**, **Kurausukun**, **Pidgey** and **NT_x86** | none declared; used there with their permission |
+| **[SDL](https://github.com/libsdl-org/SDL)** — window, controller and sound on the console | **Sam Lantinga** and the SDL contributors | zlib |
+| **[llvm-mingw](https://github.com/mstorsjo/llvm-mingw)** and **[MSYS2](https://www.msys2.org/)** — the compilers. They are not in the package | **Martin Storsjö**, and the MSYS2 contributors | each piece, its own |
 
-**The packaging recipe, the tooling and this documentation** are by **Recompilaciones**.
+**The entry for the console, the scripts and this documentation** are by **Recompilaciones**, under the [MIT License](LICENSE).
 
-
-Tooling and the UWP layer by **Recompilaciones**, under the [MIT License](LICENSE).
-
-*Sonic Advance 2* is © Sega / Sonic Team / Dimps. Not affiliated with them, with Microsoft or with
-the authors of the decompilation. Details in [`NOTICE.md`](NOTICE.md); rights holders can write to
-**jajdpmail@gmail.com**.
+*Sonic Advance* and *Sonic Advance 2* are © SEGA / Sonic Team / Dimps. This project is not affiliated with them, with Microsoft or with
+the authors of the projects above, and it distributes nothing that belongs to them — see [`NOTICE.md`](NOTICE.md). Rights holders
+can write to **jajdpmail@gmail.com**.

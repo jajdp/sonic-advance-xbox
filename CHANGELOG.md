@@ -2,6 +2,43 @@
 
 All notable changes to this recipe. Dates are `YYYY-MM-DD`.
 
+## 1.1.0 — 2026-12-27
+
+### Fixed
+
+- **The instructions could not be followed, and now they can.** They began with "get it building on your PC first", without saying
+  how, and called the packaging script with options it did not have. [docs/INSTALL.md](docs/INSTALL.md) is new: from an empty
+  folder to the game on the console, for either of the two games. Everything that happens on the PC — downloading, building,
+  packaging and signing — was done that way, with the commands on that page, before publishing it. The packages that came out of
+  it have not been installed on a console: the ones that have been played there were built in October, from the same commit.
+- **Two changes the game needs were not mentioned anywhere**: the ones that connect the controller and the save. Whoever followed
+  the recipe ended up with a game with no controller that could not save.
+- **What it said about the alignment was wrong.** It is not one place but 40, and the game does not “behave strangely”: it closes
+  right after opening, with `0x80000002`.
+- The tiles were said to come from art that belongs to Nintendo. It belongs to SEGA.
+
+### Added
+
+- `tools/preparar.ps1`, `tools/compilar.ps1` and `tools/empaquetar.ps1`. No path to edit: everything goes in the folder that contains
+  the repository. They say which part of Visual Studio is missing, leave a log of each step, and go on from where they were if they
+  are cut.
+- `tools/cambios.py`, which makes the changes in the game's project that before were only described. The project has no license, so
+  nothing of it is copied: the script looks for a handful of names, and stops if it does not find them.
+- The game's project, SDL2 and clang are fetched in one fixed version. MSYS2 does not allow it: from there come the packages of the day.
+- **The frame counter** the port has carried since October: `src/contador_fps.h`, turned on and off by clicking the right stick.
+- A manifest for *Sonic Advance*, so that the two games can be installed at the same time.
+- `tools/mosaicos.py` draws plain images for the package. Before, it could not be made without supplying your own.
+- In the credits, the people whose work is inside the game's project: gpSP's renderer, which is under the GPL, and the layer that
+  comes from pokeemerald's PC port.
+
+### Changed
+
+- `tools/construir_uwp.py` gets its paths from `compilar.ps1`. Before, several of them only existed on the PC where it was written.
+
+### Removed
+
+- `tools/empaquetar_sa2.py`, `tools/construir-uwp.bat` and `package/Package.appxmanifest`, replaced by the above.
+
 ## 1.0.3 — 2026-11-03
 
 ### Changed
