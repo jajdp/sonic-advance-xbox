@@ -1,0 +1,47 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Sonic Advance",
+  "wikidata": "Q2081510",
+  "system": "GBA",
+  "type": "port",
+  "original": {
+    "region": "Europe",
+    "serial": "ASOP",
+    "sha1": "eb00f101af23d728075ac2117e27ecd8a4b4c3e9",
+    "crc32": "6232839b",
+    "size": 8388608
+  },
+  "project": "sa2 for Xbox (UWP port)",
+  "status": "playable",
+  "targets": [
+    "Xbox Series"
+  ],
+  "toolchain": "Sdl2",
+  "approach": "UWP port of the PC version of the sa2 decompilation, which builds both games; window, controller and sound with SDL2.",
+  "started": "2026-09-16",
+  "maintainers": [
+    {
+      "name": "jajdp",
+      "link": "https://github.com/jajdp"
+    }
+  ],
+  "links": [
+    {
+      "label": "Original project",
+      "url": "https://github.com/SAT-R/sa2"
+    }
+  ],
+  "help": [
+    "Play it to the end and report how it went",
+    "Keep the progress when the console closes it in the background",
+    "Test it on an Xbox Series S"
+  ],
+  "tags": [
+    "xbox",
+    "uwp",
+    "dev-mode",
+    "platformer",
+    "widescreen"
+  ],
+  "notes": "This is a port: the decompilation and its PC version are by SAT-R. This repository has what the Xbox needs, as a recipe to build it, with no executables. The same recipe builds Sonic Advance 2 and Sonic Advance, and both are played with a controller, in widescreen, on two Series X consoles. Still to do: play them to the end and test them on a Series S. If the console closes the game in the background, whatever was not saved is lost."
+}
